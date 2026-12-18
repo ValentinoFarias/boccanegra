@@ -113,6 +113,82 @@ a:focus-visible {
 
 
 /* =============================================================================
+   MOUTH  (Mouth.jsx)
+   The whole home page: the black mouth centred on screen with clickable teeth.
+   ============================================================================= */
+
+/* Full-screen black stage. overflow: hidden stops falling teeth from
+   creating scrollbars when they drop below the screen. */
+.mouth {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* The band name is only for screen readers and search engines:
+   visually hidden, but still in the page. */
+.mouth__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Square box that holds the mouth. It is as big as possible while
+   still fitting inside the screen (whichever side is smaller). */
+.mouth__stage {
+  position: relative;
+  width: min(92vw, 92dvh);
+  aspect-ratio: 1 / 1;
+  /* Fades the edges of the photo into the page background */
+  mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+}
+
+.mouth__base {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* Each tooth button sits on top of the base image. left / top / width /
+   height come from teeth.js as inline styles. */
+.mouth__tooth {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: filter var(--transition-default);
+}
+
+.mouth__tooth img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* the click always lands on the button */
+  user-select: none;
+}
+
+/* A subtle glow tells the user the tooth can be clicked */
+.mouth__tooth:hover,
+.mouth__tooth:focus-visible {
+  filter: brightness(1.6) drop-shadow(0 0 6px rgba(237, 232, 223, 0.25));
+}
+
+.mouth__tooth:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* A falling tooth can't be clicked again */
+.mouth__tooth:disabled {
+  cursor: default;
+}
+
+/* =============================================================================
    NAVBAR  (Navbar.jsx)
    Sticky top bar with the wordmark and the section links.
    ============================================================================= */

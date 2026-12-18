@@ -1,30 +1,13 @@
 /* =============================================================================
    HomePage.jsx
-   Page-level composition for the home page. It receives all the data as
-   props and hands each piece to the component that needs it.
+   Page-level composition for the home page. The site is intentionally
+   minimal: the home page is only the black mouth with clickable teeth.
+   (Navbar, Hero, Release, Shows, About and Footer are kept in
+   /components but are not used for now.)
    ============================================================================= */
 
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Release from "@/components/Release";
-import Shows from "@/components/Shows";
-import About from "@/components/About";
-import Footer from "@/components/Footer";
+import Mouth from "@/components/Mouth";
 
-export default function HomePage({ band = {}, release = null, shows = [], socials = [] }) {
-  return (
-    <>
-      <Navbar page="home" bandName={band.name} />
-
-      {/* Sections appear in this order, top to bottom */}
-      <main>
-        <Hero bandName={band.name} tagline={band.tagline} release={release} />
-        <Release release={release} />
-        <Shows shows={shows} />
-        <About bio={band.bio} />
-      </main>
-
-      <Footer page="home" bandName={band.name} email={band.email} socials={socials} />
-    </>
-  );
+export default function HomePage({ teeth = [] }) {
+  return <Mouth teeth={teeth} />;
 }

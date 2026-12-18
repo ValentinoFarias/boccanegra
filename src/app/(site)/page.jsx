@@ -5,8 +5,8 @@
    ============================================================================= */
 
 import HomePage from "@/views/HomePage";
-import { band, release, shows, socials } from "@/data/site";
+import { teeth } from "@/data/teeth";
 
 export default function Page() {
-  return <HomePage band={band} release={release} shows={shows} socials={socials} />;
+  return <HomePage teeth={teeth} />;
 }
