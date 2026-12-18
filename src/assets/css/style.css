@@ -1,0 +1,635 @@
+/* =============================================================================
+   CSS CUSTOM PROPERTIES / DESIGN TOKENS
+   Global variables: colors, typography, spacing, layout, transitions.
+   ============================================================================= */
+
+:root {
+  /* --- Colors: "Black Mouth" palette --- */
+  --color-bg: #0a0a0a;         /* Ink Black — page background */
+  --color-surface: #141414;    /* Coal — cover placeholder, hovered rows */
+  --color-border: #262626;     /* Ash Line — dividers and outlines */
+  --color-cream: #ede8df;      /* Bone — primary text */
+  --color-muted: #8a857d;      /* Smoke — secondary text (5.3:1 on bg) */
+  --color-red: #e53935;        /* Ember Red — the only accent (4.7:1 on bg) */
+  --color-red-hover: #ff5a4e;  /* Hot Ember — hover state of the accent */
+
+  /* --- Fonts ---
+     --font-archivo and --font-space-mono are created by next/font in layout.jsx */
+  --font-primary: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-numeric: var(--font-space-mono), ui-monospace, monospace;
+
+  /* Archivo's narrowest width — used by every big condensed heading */
+  --stretch-condensed: 62%;
+
+  /* --- Type scale --- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-display: clamp(2.75rem, 8vw, 5.5rem); /* section titles, cover placeholder */
+
+  /* --- Spacing (4px base unit) --- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 6rem;
+
+  /* --- Layout --- */
+  --max-width: 1200px;
+  --navbar-height: 4rem;
+
+  /* --- Motion --- */
+  --transition-default: 0.25s ease;
+}
+
+
+/* =============================================================================
+   BASE / GLOBAL RESET
+   html, body, and bare element resets.
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Leave room for the sticky navbar when jumping to a #section */
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-cream);
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Film-grain texture over the whole page.
+   pointer-events: none lets every click pass straight through it. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Visible focus ring for keyboard users only */
+a:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+}
+
+::selection {
+  background-color: var(--color-red);
+  color: var(--color-bg);
+}
+
+
+/* =============================================================================
+   NAVBAR  (Navbar.jsx)
+   Sticky top bar with the wordmark and the section links.
+   ============================================================================= */
+
+.home__navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap; /* lets the links drop below the logo on very small screens */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-sm);
+  min-height: var(--navbar-height);
+  padding: var(--space-xs) var(--space-sm);
+  /* Slightly see-through black, blurred, so content scrolls "under" it */
+  background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home__navbar-logo {
+  font-size: var(--text-lg);
+  font-weight: 900;
+  font-stretch: var(--stretch-condensed);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home__navbar-links {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.home__navbar-link {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color var(--transition-default);
+}
+
+.home__navbar-link:hover {
+  color: var(--color-cream);
+}
+
+
+/* =============================================================================
+   HERO  (Hero.jsx)
+   Full-screen opening section with the giant band name.
+   ============================================================================= */
+
+.home__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* pushes the content to the bottom of the screen */
+  gap: var(--space-md);
+  min-height: calc(100svh - var(--navbar-height));
+  padding: var(--space-lg) var(--space-sm);
+  overflow: hidden;
+  /* Faint red glow rising from the bottom edge — the "ember" */
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 110%,
+    color-mix(in srgb, var(--color-red) 22%, transparent),
+    transparent 70%
+  );
+}
+
+.home__hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+/* Small pulsing red dot before the "out now" text */
+.home__hero-eyebrow::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-red);
+  animation: home-pulse 2s ease-in-out infinite;
+}
+
+@keyframes home-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.home__hero-title {
+  /* Scales with the screen width so the name always fills the row */
+  font-size: clamp(3.5rem, 18vw, 18rem);
+  font-weight: 900;
+  font-stretch: var(--stretch-condensed);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.home__hero-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.home__hero-tagline {
+  max-width: 36ch;
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+.home__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Main CTA: red block with black text (4.7:1 contrast) */
+.home__hero-cta {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border: 1px solid var(--color-red);
+  background-color: var(--color-red);
+  color: var(--color-bg);
+  font-family: var(--font-numeric);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--transition-default), border-color var(--transition-default);
+}
+
+.home__hero-cta:hover {
+  border-color: var(--color-red-hover);
+  background-color: var(--color-red-hover);
+}
+
+/* Secondary CTA: outline only */
+.home__hero-cta--ghost {
+  border-color: var(--color-border);
+  background-color: transparent;
+  color: var(--color-cream);
+}
+
+.home__hero-cta--ghost:hover {
+  border-color: var(--color-cream);
+  background-color: transparent;
+}
+
+
+/* =============================================================================
+   HOME — SHARED SECTION LAYOUT  (HomePage.jsx)
+   Container, numbered label and big title shared by Release, Shows and About.
+   ============================================================================= */
+
+.home__section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.home__section-label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.home__section-title {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-display);
+  font-weight: 900;
+  font-stretch: var(--stretch-condensed);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+
+/* =============================================================================
+   RELEASE  (Release.jsx)
+   Latest release: cover art, info and streaming links.
+   ============================================================================= */
+
+.home__release-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.home__release-cover {
+  position: relative; /* needed by next/image when using `fill` */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.home__release-cover-image {
+  object-fit: cover;
+}
+
+/* Decorative title shown while there is no cover art */
+.home__release-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: var(--text-display);
+  font-weight: 900;
+  font-stretch: var(--stretch-condensed);
+  text-transform: uppercase;
+  color: var(--color-border);
+}
+
+.home__release-meta {
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Reuses .home__section-title; only the spacing below changes */
+.home__release-title {
+  margin-bottom: var(--space-md);
+}
+
+.home__release-description {
+  max-width: 48ch;
+  margin-bottom: var(--space-lg);
+  color: var(--color-muted);
+}
+
+.home__release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.home__release-link {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color var(--transition-default), color var(--transition-default);
+}
+
+.home__release-link:hover {
+  border-color: var(--color-red);
+  color: var(--color-red);
+}
+
+
+/* =============================================================================
+   SHOWS  (Shows.jsx)
+   List of upcoming live dates.
+   ============================================================================= */
+
+.home__shows-list {
+  border-top: 1px solid var(--color-border);
+}
+
+/* One row = date | city + venue | ticket button */
+.home__shows-row {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-default);
+}
+
+.home__shows-row:hover {
+  background-color: var(--color-surface);
+}
+
+.home__shows-date {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-numeric);
+  line-height: 1.1;
+}
+
+.home__shows-day {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.home__shows-month {
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.home__shows-city {
+  display: block;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  font-stretch: var(--stretch-condensed);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.home__shows-venue {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.home__shows-ticket {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-red);
+  color: var(--color-red);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--transition-default), color var(--transition-default);
+}
+
+.home__shows-ticket:hover {
+  background-color: var(--color-red);
+  color: var(--color-bg);
+}
+
+.home__shows-sold-out {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-decoration: line-through;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.home__shows-empty {
+  font-family: var(--font-numeric);
+  color: var(--color-muted);
+}
+
+
+/* =============================================================================
+   ABOUT  (About.jsx)
+   Short band bio.
+   ============================================================================= */
+
+.home__about-grid {
+  display: grid;
+}
+
+.home__about-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 60ch;
+}
+
+.home__about-paragraph {
+  font-size: var(--text-lg);
+}
+
+
+/* =============================================================================
+   FOOTER  (Footer.jsx)
+   Contact email, social links and copyright line.
+   ============================================================================= */
+
+.home__footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-sm) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.home__footer-label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.home__footer-email {
+  display: inline-block;
+  /* Smaller minimum than --text-display so a full email fits on one line on phones */
+  font-size: clamp(1.75rem, 8vw, 5.5rem);
+  font-weight: 900;
+  font-stretch: var(--stretch-condensed);
+  line-height: 1;
+  overflow-wrap: anywhere; /* long emails break instead of overflowing on mobile */
+  transition: color var(--transition-default);
+}
+
+.home__footer-email:hover {
+  color: var(--color-red);
+}
+
+.home__footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md); /* row gap, column gap */
+  margin-top: var(--space-lg);
+}
+
+.home__footer-social {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color var(--transition-default);
+}
+
+.home__footer-social:hover {
+  color: var(--color-cream);
+}
+
+.home__footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+
+/* =============================================================================
+   MEDIA QUERIES
+   All breakpoints collected here, smallest → largest.
+   prefers-reduced-motion goes at the end.
+   ============================================================================= */
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .home__navbar {
+    padding: var(--space-xs) var(--space-lg);
+  }
+
+  .home__navbar-links {
+    gap: var(--space-md);
+  }
+
+  .home__hero {
+    padding: var(--space-lg);
+  }
+
+  /* Tagline on the left, buttons on the right */
+  .home__hero-bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .home__section {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  /* Cover and info side by side */
+  .home__release-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .home__shows-row {
+    grid-template-columns: 6rem 1fr auto;
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .home__footer {
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  /* Title on the left, bio on the right */
+  .home__about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Respect users who ask their system for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

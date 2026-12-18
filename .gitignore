@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Netlify local folder
+.netlify/
+
+# Environment variables (never commit secrets)
+.env*
+
+# OS / editor files
+.DS_Store
+*.log
