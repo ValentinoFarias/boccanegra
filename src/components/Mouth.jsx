@@ -7,6 +7,11 @@
                           (only the black gums are left where they were)
    2. 12 tooth images  -> each tooth is a <button> placed on top, exactly
                           where it belongs, so together they rebuild the mouth
+   3. opening frames   -> a short "film" of the mouth opening, drawn on a
+                          <canvas> that covers everything until it is open
+
+   The mouth starts closed. It opens when the cursor enters it (or with a tap /
+   Enter key) and then stays open until the page is reloaded.
 
    When a tooth is clicked it falls off the screen,
    revealing the empty gum underneath. When all 12 have fallen, they grow
@@ -15,14 +20,89 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // How long to wait (ms) before the teeth grow back once all have fallen
 const REGROW_DELAY = 1500;
 
+// The opening frames, made with scripts/extract-frames.sh.
+// If you run the script again, update this number to match the files.
+const FRAME_COUNT = 47;
+const FRAME_SIZE = 640; // width and height of each frame, in px
+const FRAME_DURATION = 33; // ms each frame stays on screen (about 30 per second)
+
+// Builds the path of a frame. index 0 -> "/images/mouth/opening/frame-001.webp"
+function getFrameSrc(index) {
+  return `/images/mouth/opening/frame-${String(index + 1).padStart(3, "0")}.webp`;
+}
+
 export default function Mouth({ teeth = [] }) {
   // List of tooth ids that have already fallen
   const [fallenIds, setFallenIds] = useState([]);
+
+  // True only when the mouth is fully open and the teeth can be clicked
+  const [isOpen, setIsOpen] = useState(false);
+
+  // These change many times per second, so they are refs (no re-render needed)
+  const canvasRef = useRef(null);
+  const framesRef = useRef([]); // the loaded frame images
+  const animationRef = useRef(null); // id of the running animation
+  const hasStartedRef = useRef(false); // true once the mouth starts to open
+
+  // Load every frame as soon as the page opens, so the film plays smoothly
+  useEffect(() => {
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      const image = new Image();
+      image.src = getFrameSrc(i);
+      framesRef.current[i] = image;
+    }
+
+    // Stop the animation if the component is removed
+    return () => cancelAnimationFrame(animationRef.current);
+  }, []);
+
+  // ---------------------------------------------------------------------------
+  // OPENING ANIMATION
+  // ---------------------------------------------------------------------------
+
+  function drawFrame(index) {
+    const image = framesRef.current[index];
+    // Skip a frame that has not loaded yet: the previous one stays on screen
+    if (!image || !image.complete || image.naturalWidth === 0) return;
+    canvasRef.current.getContext("2d").drawImage(image, 0, 0, FRAME_SIZE, FRAME_SIZE);
+  }
+
+  // Plays the film once, from closed to open, and then lets the teeth be clicked
+  function openMouth() {
+    // It only opens once, so ignore every hover or tap after the first one
+    if (hasStartedRef.current) return;
+    hasStartedRef.current = true;
+
+    const lastFrame = FRAME_COUNT - 1;
+
+    // Respect users who asked their system for less motion: skip the film
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsOpen(true);
+      return;
+    }
+
+    const startTime = performance.now();
+
+    function step(now) {
+      // Work out the frame from the time passed, so speed is the same on any screen
+      const framesPassed = Math.max(0, Math.floor((now - startTime) / FRAME_DURATION));
+      const currentFrame = Math.min(framesPassed, lastFrame);
+      drawFrame(currentFrame);
+
+      if (currentFrame < lastFrame) {
+        animationRef.current = requestAnimationFrame(step);
+      } else {
+        setIsOpen(true);
+      }
+    }
+
+    animationRef.current = requestAnimationFrame(step);
+  }
 
   // ---------------------------------------------------------------------------
   // FALL ANIMATION
@@ -98,7 +178,7 @@ export default function Mouth({ teeth = [] }) {
     <main className="mouth">
       <h1 className="mouth__title">Boccanegra</h1>
 
-      <div className="mouth__stage">
+      <div className="mouth__stage" onPointerEnter={openMouth}>
         {/* Layer 1: the mouth without the front teeth */}
         <img className="mouth__base" src="/images/mouth/mouth-base.webp" alt="" width="1024" height="1024" />
 
@@ -115,12 +195,24 @@ export default function Mouth({ teeth = [] }) {
               height: `${tooth.height}%`,
             }}
             onClick={(event) => handleToothClick(event, tooth)}
-            disabled={fallenIds.includes(tooth.id)}
+            disabled={!isOpen || fallenIds.includes(tooth.id)}
             aria-label={`Drop ${tooth.title}`}
           >
             <img src={tooth.image} alt="" draggable="false" />
           </button>
         ))}
+
+        {/* Layer 3: the opening film. Hidden once the mouth is open.
+            The <img> is the closed mouth, visible before any JavaScript runs */}
+        <button
+          type="button"
+          className={`mouth__opening ${isOpen ? "mouth__opening--done" : ""}`}
+          onClick={openMouth}
+          aria-label="Open the mouth"
+        >
+          <img src={getFrameSrc(0)} alt="" draggable="false" />
+          <canvas ref={canvasRef} width={FRAME_SIZE} height={FRAME_SIZE} />
+        </button>
       </div>
     </main>
   );
