@@ -8,18 +8,14 @@
    2. 12 tooth images  -> each tooth is a <button> placed on top, exactly
                           where it belongs, so together they rebuild the mouth
 
-   When a tooth is clicked it plays its sound and falls off the screen,
+   When a tooth is clicked it falls off the screen,
    revealing the empty gum underneath. When all 12 have fallen, they grow
    back after a short pause.
    ============================================================================= */
 
 "use client";
 
-import { useRef, useState } from "react";
-
-// Notes for the placeholder sound (A minor pentatonic, low and dark).
-// One per tooth, used only while a tooth has no soundSrc yet.
-const PLACEHOLDER_NOTES = [110, 130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25];
+import { useState } from "react";
 
 // How long to wait (ms) before the teeth grow back once all have fallen
 const REGROW_DELAY = 1500;
@@ -27,60 +23,6 @@ const REGROW_DELAY = 1500;
 export default function Mouth({ teeth = [] }) {
   // List of tooth ids that have already fallen
   const [fallenIds, setFallenIds] = useState([]);
-
-  // The track that is playing right now, so we can stop it when another starts
-  const currentAudioRef = useRef(null);
-
-  // One shared Web Audio context for the placeholder tones (created on first click)
-  const audioContextRef = useRef(null);
-
-  // ---------------------------------------------------------------------------
-  // SOUND
-  // ---------------------------------------------------------------------------
-
-  // Plays the tooth's real track, or a placeholder tone if it has none yet
-  function playToothSound(tooth, index) {
-    // Stop whatever track was playing before
-    if (currentAudioRef.current) {
-      currentAudioRef.current.pause();
-      currentAudioRef.current = null;
-    }
-
-    if (tooth.soundSrc) {
-      const audio = new Audio(tooth.soundSrc);
-      audio.play();
-      currentAudioRef.current = audio;
-    } else {
-      playPlaceholderTone(PLACEHOLDER_NOTES[index % PLACEHOLDER_NOTES.length]);
-    }
-  }
-
-  // A short, dark "bell" tone made with the Web Audio API (no file needed)
-  function playPlaceholderTone(frequency) {
-    // Browsers only allow audio after a click, so we create the context here
-    if (!audioContextRef.current) {
-      audioContextRef.current = new AudioContext();
-    }
-    const context = audioContextRef.current;
-    const now = context.currentTime;
-
-    // The oscillator makes the tone, the gain node shapes its volume
-    const oscillator = context.createOscillator();
-    const volume = context.createGain();
-
-    oscillator.type = "triangle";
-    oscillator.frequency.setValueAtTime(frequency, now);
-
-    // Quick attack, then a slow fade out over 1.2 seconds
-    volume.gain.setValueAtTime(0, now);
-    volume.gain.linearRampToValueAtTime(0.35, now + 0.01);
-    volume.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-
-    oscillator.connect(volume);
-    volume.connect(context.destination);
-    oscillator.start(now);
-    oscillator.stop(now + 1.2);
-  }
 
   // ---------------------------------------------------------------------------
   // FALL ANIMATION
@@ -121,7 +63,7 @@ export default function Mouth({ teeth = [] }) {
   // CLICK HANDLER
   // ---------------------------------------------------------------------------
 
-  async function handleToothClick(event, tooth, index) {
+  async function handleToothClick(event, tooth) {
     // Ignore clicks on a tooth that is already falling or gone
     if (fallenIds.includes(tooth.id)) return;
 
@@ -129,7 +71,6 @@ export default function Mouth({ teeth = [] }) {
     const newFallenIds = [...fallenIds, tooth.id];
     setFallenIds(newFallenIds);
 
-    playToothSound(tooth, index);
     await animateFall(event.currentTarget);
 
     // When the last tooth has fallen, let them all grow back
@@ -162,7 +103,7 @@ export default function Mouth({ teeth = [] }) {
         <img className="mouth__base" src="/images/mouth/mouth-base.webp" alt="" width="1024" height="1024" />
 
         {/* Layer 2: one button per tooth, placed with % so it scales */}
-        {teeth.map((tooth, index) => (
+        {teeth.map((tooth) => (
           <button
             key={tooth.id}
             type="button"
@@ -173,9 +114,9 @@ export default function Mouth({ teeth = [] }) {
               width: `${tooth.width}%`,
               height: `${tooth.height}%`,
             }}
-            onClick={(event) => handleToothClick(event, tooth, index)}
+            onClick={(event) => handleToothClick(event, tooth)}
             disabled={fallenIds.includes(tooth.id)}
-            aria-label={`Play ${tooth.title}`}
+            aria-label={`Drop ${tooth.title}`}
           >
             <img src={tooth.image} alt="" draggable="false" />
           </button>
