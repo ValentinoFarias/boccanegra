@@ -13,7 +13,7 @@
    The mouth starts closed. It opens when the cursor touches the lips (or
    with a tap / Enter key) and then stays open until the page is reloaded.
 
-   A tooth can hide an album (albumId in teeth.js): hovering it shows the cover
+   A tooth can hide an album (albumId in teeth.js): hovering it shows its name
    at the right of the mouth, and knocking it out unlocks the album below the mouth.
 
    When a tooth is clicked it falls off the screen,
@@ -46,7 +46,7 @@ export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, o
   // True only when the mouth is fully open and the teeth can be clicked
   const [isOpen, setIsOpen] = useState(false);
 
-  // Id of the album whose cover is showing (null = no cover)
+  // Id of the album whose name is showing (null = none)
   const [previewAlbumId, setPreviewAlbumId] = useState(null);
 
   // These change many times per second, so they are refs (no re-render needed)
@@ -157,7 +157,7 @@ export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, o
     const newFallenIds = [...fallenIds, tooth.id];
     setFallenIds(newFallenIds);
 
-    // If this tooth hides an album: hide the cover and unlock the section below
+    // If this tooth hides an album: hide the name and unlock the section below
     const album = albums.find((item) => item.id === tooth.albumId);
     if (album) {
       setPreviewAlbumId(null);
@@ -208,7 +208,7 @@ export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, o
               height: `${tooth.height}%`,
             }}
             onClick={(event) => handleToothClick(event, tooth)}
-            // Only teeth with an albumId show a cover (keyboard focus counts too)
+            // Only teeth with an albumId show a name (keyboard focus counts too)
             onPointerEnter={() => setPreviewAlbumId(tooth.albumId ?? null)}
             onPointerLeave={() => setPreviewAlbumId(null)}
             onFocus={() => setPreviewAlbumId(tooth.albumId ?? null)}
@@ -237,17 +237,17 @@ export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, o
         </div>
       </div>
 
-      {/* Album covers, in the dark area at the right of the mouth.
-          Always loaded, so they appear instantly on hover */}
+      {/* Album names, in the dark area at the right of the mouth. Always in the
+          page (invisible) so they can fade in on hover. Hidden from screen
+          readers: the name is read in the album section below */}
       {albums.map((album) => (
-        <img
+        <p
           key={album.id}
-          className={`mouth__cover ${previewAlbumId === album.id ? "mouth__cover--visible" : ""}`}
-          src={album.coverSrc}
-          alt=""
-          width="1200"
-          height="1200"
-        />
+          className={`mouth__album-name ${previewAlbumId === album.id ? "mouth__album-name--visible" : ""}`}
+          aria-hidden="true"
+        >
+          {album.title}
+        </p>
       ))}
 
       {/* Tells the user there is something below, once an album is unlocked */}

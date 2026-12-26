@@ -13,18 +13,18 @@ export const albums = [
     id: "drugs-and-candy",
     title: "Drugs and Candy",
     coverSrc: "/images/albums/drugs-and-candy.webp",
-    // TODO: alphabetical for now — change it to the real album order
+    // Same order and titles as on Spotify
     tracks: [
-      { title: "A love story", duration: "3:04", src: "/audio/drugs-and-candy/a-love-story.mp3" },
-      { title: "Don't turn off the lights", duration: "2:59", src: "/audio/drugs-and-candy/dont-turn-off-the-lights.mp3" },
-      { title: "El rio se robo la pelota", duration: "2:05", src: "/audio/drugs-and-candy/el-rio-se-robo-la-pelota.mp3" },
-      { title: "I sit alone at school", duration: "2:39", src: "/audio/drugs-and-candy/i-sit-alone-at-school.mp3" },
-      { title: "I've won the game", duration: "3:18", src: "/audio/drugs-and-candy/ive-won-the-game.mp3" },
-      { title: "Let me play with you", duration: "3:08", src: "/audio/drugs-and-candy/let-me-play-with-you.mp3" },
-      { title: "Los dias de locura", duration: "1:44", src: "/audio/drugs-and-candy/los-dias-de-locura.mp3" },
-      { title: "Magoo", duration: "4:02", src: "/audio/drugs-and-candy/magoo.mp3" },
       { title: "My Teddy Bear", duration: "2:46", src: "/audio/drugs-and-candy/my-teddy-bear.mp3" },
-      { title: "The water's field", duration: "4:19", src: "/audio/drugs-and-candy/the-waters-field.mp3" },
+      { title: "Don't Turn Off the Lights", duration: "2:59", src: "/audio/drugs-and-candy/dont-turn-off-the-lights.mp3" },
+      { title: "Let Me Play With You", duration: "3:08", src: "/audio/drugs-and-candy/let-me-play-with-you.mp3" },
+      { title: "I Sit Alone At School", duration: "2:39", src: "/audio/drugs-and-candy/i-sit-alone-at-school.mp3" },
+      { title: "A Love Story", duration: "3:04", src: "/audio/drugs-and-candy/a-love-story.mp3" },
+      { title: "Magoo", duration: "4:02", src: "/audio/drugs-and-candy/magoo.mp3" },
+      { title: "I've Won the Game", duration: "3:18", src: "/audio/drugs-and-candy/ive-won-the-game.mp3" },
+      { title: "Los Días de Locura", duration: "1:44", src: "/audio/drugs-and-candy/los-dias-de-locura.mp3" },
+      { title: "The Water's Field", duration: "4:19", src: "/audio/drugs-and-candy/the-waters-field.mp3" },
+      { title: "El Río Se Robo la Pelota", duration: "2:05", src: "/audio/drugs-and-candy/el-rio-se-robo-la-pelota.mp3" },
     ],
   },
 ];

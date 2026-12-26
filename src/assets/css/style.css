@@ -120,6 +120,9 @@ a:focus-visible {
 /* Full-screen black stage. overflow: hidden stops falling teeth from
    creating scrollbars when they drop below the screen. */
 .mouth {
+  /* Size of the mouth. The height leaves room below for the album link */
+  --mouth-size: min(92vw, 84dvh);
+
   position: relative;
   display: grid;
   place-items: center;
@@ -142,7 +145,7 @@ a:focus-visible {
    still fitting inside the screen (whichever side is smaller). */
 .mouth__stage {
   position: relative;
-  width: min(92vw, 92dvh);
+  width: var(--mouth-size);
   aspect-ratio: 1 / 1;
   /* Fades the edges of the photo into the page background */
   mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
@@ -221,23 +224,28 @@ a:focus-visible {
   cursor: default;
 }
 
-/* Album cover shown while its tooth is hovered. On tall screens there is no
+/* Album name shown while its tooth is hovered. On tall screens there is no
    room beside the mouth, so it sits over the tongue. On wide screens it moves
    to the dark area on the right (see media queries).
    pointer-events: none keeps the teeth behind it clickable. */
-.mouth__cover {
+.mouth__album-name {
   position: absolute;
   left: 50%;
   top: 59%;
-  width: min(33vw, 33dvh);
-  height: auto;
+  width: min(50vw, 50dvh);
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.85);
+  transform: translate(-50%, -50%) scale(0.95);
+  font-size: min(11vw, 11dvh);
+  font-weight: 900;
+  font-stretch: var(--stretch-condensed);
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
   transition: opacity var(--transition-default), transform var(--transition-default);
 }
 
-.mouth__cover--visible {
+.mouth__album-name--visible {
   opacity: 1;
   transform: translate(-50%, -50%);
 }
@@ -249,7 +257,6 @@ a:focus-visible {
   left: 50%;
   padding: var(--space-xs) var(--space-sm);
   transform: translateX(-50%);
-  background-color: var(--color-bg);
   font-family: var(--font-numeric);
   font-size: var(--text-xs);
   letter-spacing: 0.12em;
@@ -880,17 +887,19 @@ a:focus-visible {
 
 /* Wide screens: there is a dark area on each side of the mouth */
 @media (min-aspect-ratio: 4 / 3) {
-  .mouth__cover {
-    /* Width of one dark area: the screen minus the mouth (92dvh), split in two */
-    --side-width: calc((100vw - 92dvh) / 2);
+  .mouth__album-name {
+    /* Width of one dark area: the screen minus the mouth, split in two */
+    --side-width: calc((100vw - var(--mouth-size)) / 2);
+    --name-width: min(var(--side-width) - 2.5rem, 60dvh);
 
-    --cover-width: min(var(--side-width) - 2.5rem, 60dvh);
-
-    /* Close to the right edge (0.75rem gap) and a bit above the middle.
-       left / top place the centre of the cover, hence the "/ 2" */
-    left: calc(100% - var(--cover-width) / 2 - 0.75rem);
+    /* Close to the right edge (1.25rem gap) and a bit above the middle.
+       left / top place the centre of the text box, hence the "/ 2" */
+    left: calc(100% - var(--name-width) / 2 - 1.25rem);
     top: 36%;
-    width: var(--cover-width);
+    width: var(--name-width);
+    /* The text grows with the space, so "Drugs and" always fits in one line */
+    font-size: calc(var(--name-width) / 4.5);
+    text-align: right;
   }
 }
 
