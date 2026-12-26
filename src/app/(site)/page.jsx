@@ -5,8 +5,9 @@
    ============================================================================= */
 
 import HomePage from "@/views/HomePage";
+import { albums } from "@/data/albums";
 import { teeth } from "@/data/teeth";
 
 export default function Page() {
-  return <HomePage teeth={teeth} />;
+  return <HomePage teeth={teeth} albums={albums} />;
 }

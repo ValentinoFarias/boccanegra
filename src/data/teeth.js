@@ -5,6 +5,7 @@
    - image:  the cut-out tooth inside /public/images/mouth
    - left / top / width / height: where the tooth sits on the mouth image,
      in % of the image size (so it scales with the screen)
+   - albumId: (optional) id of the album in albums.js that this tooth unlocks
    - title: name shown to screen readers
    ============================================================================= */
 
@@ -13,7 +14,7 @@ export const teeth = [
   { id: "upper-canine-left",   image: "/images/mouth/tooth-01.webp", left: 19.531, top: 25.977, width: 7.324,  height: 15.137, title: "Tooth 1" },
   { id: "upper-lateral-left",  image: "/images/mouth/tooth-02.webp", left: 27.051, top: 25.977, width: 8.691,  height: 13.379, title: "Tooth 2" },
   { id: "upper-central-left",  image: "/images/mouth/tooth-03.webp", left: 36.035, top: 24.219, width: 13.77,  height: 17.09, title: "Tooth 3" },
-  { id: "upper-central-right", image: "/images/mouth/tooth-04.webp", left: 49.805, top: 24.219, width: 13.965, height: 17.09, title: "Tooth 4" },
+  { id: "upper-central-right", image: "/images/mouth/tooth-04.webp", left: 49.805, top: 24.219, width: 13.965, height: 17.09, albumId: "drugs-and-candy", title: "Tooth 4" },
   { id: "upper-lateral-right", image: "/images/mouth/tooth-05.webp", left: 63.672, top: 25.977, width: 8.496,  height: 13.379, title: "Tooth 5" },
   { id: "upper-canine-right",  image: "/images/mouth/tooth-06.webp", left: 71.875, top: 25.977, width: 8.789,   height: 14.941,  title: "Tooth 6" },
 

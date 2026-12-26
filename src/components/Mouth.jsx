@@ -13,6 +13,9 @@
    The mouth starts closed. It opens when the cursor touches the lips (or
    with a tap / Enter key) and then stays open until the page is reloaded.
 
+   A tooth can hide an album (albumId in teeth.js): hovering it shows the cover
+   at the right of the mouth, and knocking it out unlocks the album below the mouth.
+
    When a tooth is clicked it falls off the screen,
    revealing the empty gum underneath. When all 12 have fallen, they grow
    back after a short pause.
@@ -36,12 +39,15 @@ function getFrameSrc(index) {
   return `/images/mouth/opening/frame-${String(index + 1).padStart(3, "0")}.webp`;
 }
 
-export default function Mouth({ teeth = [] }) {
+export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, onAlbumUnlock }) {
   // List of tooth ids that have already fallen
   const [fallenIds, setFallenIds] = useState([]);
 
   // True only when the mouth is fully open and the teeth can be clicked
   const [isOpen, setIsOpen] = useState(false);
+
+  // Id of the album whose cover is showing (null = no cover)
+  const [previewAlbumId, setPreviewAlbumId] = useState(null);
 
   // These change many times per second, so they are refs (no re-render needed)
   const canvasRef = useRef(null);
@@ -151,6 +157,13 @@ export default function Mouth({ teeth = [] }) {
     const newFallenIds = [...fallenIds, tooth.id];
     setFallenIds(newFallenIds);
 
+    // If this tooth hides an album: hide the cover and unlock the section below
+    const album = albums.find((item) => item.id === tooth.albumId);
+    if (album) {
+      setPreviewAlbumId(null);
+      onAlbumUnlock(album);
+    }
+
     await animateFall(event.currentTarget);
 
     // When the last tooth has fallen, let them all grow back
@@ -175,7 +188,7 @@ export default function Mouth({ teeth = [] }) {
   // ---------------------------------------------------------------------------
 
   return (
-    <main className="mouth">
+    <section className="mouth">
       <h1 className="mouth__title">Boccanegra</h1>
 
       <div className="mouth__stage">
@@ -195,6 +208,11 @@ export default function Mouth({ teeth = [] }) {
               height: `${tooth.height}%`,
             }}
             onClick={(event) => handleToothClick(event, tooth)}
+            // Only teeth with an albumId show a cover (keyboard focus counts too)
+            onPointerEnter={() => setPreviewAlbumId(tooth.albumId ?? null)}
+            onPointerLeave={() => setPreviewAlbumId(null)}
+            onFocus={() => setPreviewAlbumId(tooth.albumId ?? null)}
+            onBlur={() => setPreviewAlbumId(null)}
             disabled={!isOpen || fallenIds.includes(tooth.id)}
             aria-label={`Drop ${tooth.title}`}
           >
@@ -218,6 +236,26 @@ export default function Mouth({ teeth = [] }) {
           />
         </div>
       </div>
-    </main>
+
+      {/* Album covers, in the dark area at the right of the mouth.
+          Always loaded, so they appear instantly on hover */}
+      {albums.map((album) => (
+        <img
+          key={album.id}
+          className={`mouth__cover ${previewAlbumId === album.id ? "mouth__cover--visible" : ""}`}
+          src={album.coverSrc}
+          alt=""
+          width="1200"
+          height="1200"
+        />
+      ))}
+
+      {/* Tells the user there is something below, once an album is unlocked */}
+      {unlockedAlbum && (
+        <a href="#album" className="mouth__scroll-hint">
+          {unlockedAlbum.title} ↓
+        </a>
+      )}
+    </section>
   );
 }
