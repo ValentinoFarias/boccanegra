@@ -6,8 +6,13 @@
    - coverSrc: the cover, inside /public/images/albums
    - tracks:   in the order they are shown on the page
    - duration: (optional) length of the track
-   - src:      (optional) the audio file. Not used yet, ready for a future player
+   - mp3 / wav: the download links (MP3 at 320 kbps, WAV is the original master).
+                Songs that are both on the EP and a single share the same file
    ============================================================================= */
+
+// The WAV masters are too heavy for the website, so they live in the
+// downloads section (Releases) of the GitHub repository
+const WAV_URL = "https://github.com/ValentinoFarias/boccanegra/releases/download/masters";
 
 export const albums = [
   {
@@ -16,16 +21,16 @@ export const albums = [
     coverSrc: "/images/albums/drugs-and-candy.webp",
     // Same order and titles as on Spotify
     tracks: [
-      { title: "My Teddy Bear", duration: "2:46", src: "/audio/drugs-and-candy/my-teddy-bear.mp3" },
-      { title: "Don't Turn Off the Lights", duration: "2:59", src: "/audio/drugs-and-candy/dont-turn-off-the-lights.mp3" },
-      { title: "Let Me Play With You", duration: "3:08", src: "/audio/drugs-and-candy/let-me-play-with-you.mp3" },
-      { title: "I Sit Alone At School", duration: "2:39", src: "/audio/drugs-and-candy/i-sit-alone-at-school.mp3" },
-      { title: "A Love Story", duration: "3:04", src: "/audio/drugs-and-candy/a-love-story.mp3" },
-      { title: "Magoo", duration: "4:02", src: "/audio/drugs-and-candy/magoo.mp3" },
-      { title: "I've Won the Game", duration: "3:18", src: "/audio/drugs-and-candy/ive-won-the-game.mp3" },
-      { title: "Los Días de Locura", duration: "1:44", src: "/audio/drugs-and-candy/los-dias-de-locura.mp3" },
-      { title: "The Water's Field", duration: "4:19", src: "/audio/drugs-and-candy/the-waters-field.mp3" },
-      { title: "El Río Se Robo la Pelota", duration: "2:05", src: "/audio/drugs-and-candy/el-rio-se-robo-la-pelota.mp3" },
+      { title: "My Teddy Bear", duration: "2:46", mp3: "/audio/drugs-and-candy/my-teddy-bear.mp3", wav: `${WAV_URL}/my-teddy-bear.wav` },
+      { title: "Don't Turn Off the Lights", duration: "2:59", mp3: "/audio/drugs-and-candy/dont-turn-off-the-lights.mp3", wav: `${WAV_URL}/dont-turn-off-the-lights.wav` },
+      { title: "Let Me Play With You", duration: "3:08", mp3: "/audio/drugs-and-candy/let-me-play-with-you.mp3", wav: `${WAV_URL}/let-me-play-with-you.wav` },
+      { title: "I Sit Alone At School", duration: "2:39", mp3: "/audio/drugs-and-candy/i-sit-alone-at-school.mp3", wav: `${WAV_URL}/i-sit-alone-at-school.wav` },
+      { title: "A Love Story", duration: "3:04", mp3: "/audio/drugs-and-candy/a-love-story.mp3", wav: `${WAV_URL}/a-love-story.wav` },
+      { title: "Magoo", duration: "4:02", mp3: "/audio/drugs-and-candy/magoo.mp3", wav: `${WAV_URL}/magoo.wav` },
+      { title: "I've Won the Game", duration: "3:18", mp3: "/audio/drugs-and-candy/ive-won-the-game.mp3", wav: `${WAV_URL}/ive-won-the-game.wav` },
+      { title: "Los Días de Locura", duration: "1:44", mp3: "/audio/drugs-and-candy/los-dias-de-locura.mp3", wav: `${WAV_URL}/los-dias-de-locura.wav` },
+      { title: "The Water's Field", duration: "4:19", mp3: "/audio/drugs-and-candy/the-waters-field.mp3", wav: `${WAV_URL}/the-waters-field.wav` },
+      { title: "El Río Se Robo la Pelota", duration: "2:05", mp3: "/audio/drugs-and-candy/el-rio-se-robo-la-pelota.mp3", wav: `${WAV_URL}/el-rio-se-robo-la-pelota.wav` },
     ],
   },
   {
@@ -33,11 +38,11 @@ export const albums = [
     title: "She got the fire",
     coverSrc: "/images/albums/she-got-the-fire.webp",
     tracks: [
-      { title: "Don't You Feel so Special", duration: "4:16" },
-      { title: "You Better Love Me Now", duration: "3:16" },
-      { title: "She Got the Fire", duration: "4:30" },
-      { title: "I Call You but You're Not Around", duration: "3:20" },
-      { title: "You Got Me In Your Pocket", duration: "2:53" },
+      { title: "Don't You Feel so Special", duration: "4:16", mp3: "/audio/she-got-the-fire/dont-you-feel-so-special.mp3", wav: `${WAV_URL}/dont-you-feel-so-special.wav` },
+      { title: "You Better Love Me Now", duration: "3:16", mp3: "/audio/she-got-the-fire/you-better-love-me-now.mp3", wav: `${WAV_URL}/you-better-love-me-now.wav` },
+      { title: "She Got the Fire", duration: "4:30", mp3: "/audio/she-got-the-fire/she-got-the-fire.mp3", wav: `${WAV_URL}/she-got-the-fire.wav` },
+      { title: "I Call You but You're Not Around", duration: "3:20", mp3: "/audio/she-got-the-fire/i-call-you-but-youre-not-around.mp3", wav: `${WAV_URL}/i-call-you-but-youre-not-around.wav` },
+      { title: "You Got Me In Your Pocket", duration: "2:53", mp3: "/audio/she-got-the-fire/you-got-me-in-your-pocket.mp3", wav: `${WAV_URL}/you-got-me-in-your-pocket.wav` },
     ],
   },
   {
@@ -45,7 +50,7 @@ export const albums = [
     title: "You Better Love Me Now",
     coverSrc: "/images/albums/you-better-love-me-now.webp",
     tracks: [
-      { title: "You Better Love Me Now", duration: "3:16" },
+      { title: "You Better Love Me Now", duration: "3:16", mp3: "/audio/she-got-the-fire/you-better-love-me-now.mp3", wav: `${WAV_URL}/you-better-love-me-now.wav` },
     ],
   },
   {
@@ -53,7 +58,7 @@ export const albums = [
     title: "Don't You Feel so Special",
     coverSrc: "/images/albums/dont-you-feel-so-special.webp",
     tracks: [
-      { title: "Don't You Feel so Special", duration: "4:16" },
+      { title: "Don't You Feel so Special", duration: "4:16", mp3: "/audio/she-got-the-fire/dont-you-feel-so-special.mp3", wav: `${WAV_URL}/dont-you-feel-so-special.wav` },
     ],
   },
   {
@@ -61,16 +66,32 @@ export const albums = [
     title: "You",
     coverSrc: "/images/albums/you.webp",
     tracks: [
-      { title: "You", duration: "4:05" },
+      { title: "You", duration: "4:05", mp3: "/audio/you/you.mp3", wav: `${WAV_URL}/you.wav` },
     ],
   },
   {
     id: "colors",
     title: "Colors",
-    // TODO: low quality cover (from a screenshot) and missing duration
-    coverSrc: "/images/albums/colors.webp",
+    coverSrc: "/images/albums/colors-cover.webp",
     tracks: [
-      { title: "Colors" },
+      { title: "Colors", duration: "4:10", mp3: "/audio/colors/colors.mp3", wav: `${WAV_URL}/colors.wav` },
+    ],
+  },
+  // --- Released as Valentino Farias ---
+  {
+    id: "rings-and-coats",
+    title: "Rings and Coats",
+    coverSrc: "/images/albums/rings-and-coats.webp",
+    tracks: [
+      { title: "Rings and Coats", duration: "4:19", mp3: "/audio/rings-and-coats/rings-and-coats.mp3", wav: `${WAV_URL}/rings-and-coats.wav` },
+    ],
+  },
+  {
+    id: "love-days",
+    title: "Love Days",
+    coverSrc: "/images/albums/love-days.webp",
+    tracks: [
+      { title: "Love Days", duration: "3:42", mp3: "/audio/love-days/love-days.mp3", wav: `${WAV_URL}/love-days.wav` },
     ],
   },
 ];
