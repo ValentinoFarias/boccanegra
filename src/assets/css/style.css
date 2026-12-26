@@ -225,10 +225,6 @@ a:focus-visible {
 .mouth__opening {
   position: absolute;
   inset: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
 }
 
 /* The closed mouth image and the canvas sit exactly on top of each other.
@@ -243,9 +239,24 @@ a:focus-visible {
   user-select: none;
 }
 
-.mouth__opening:focus-visible {
+/* Invisible oval over the closed lips. border-radius also limits the hover
+   area, so the corners of the box do not count. Adjust the % if the frames change. */
+.mouth__lips {
+  position: absolute;
+  left: 14%;
+  top: 22%;
+  width: 72%;
+  height: 31%;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.mouth__lips:focus-visible {
   outline: 2px solid var(--color-red);
-  outline-offset: -4px;
+  outline-offset: 2px;
 }
 
 /* Fully open: fade out to reveal the real teeth, then let clicks through */

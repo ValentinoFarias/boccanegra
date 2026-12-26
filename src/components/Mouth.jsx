@@ -10,8 +10,8 @@
    3. opening frames   -> a short "film" of the mouth opening, drawn on a
                           <canvas> that covers everything until it is open
 
-   The mouth starts closed. It opens when the cursor enters it (or with a tap /
-   Enter key) and then stays open until the page is reloaded.
+   The mouth starts closed. It opens when the cursor touches the lips (or
+   with a tap / Enter key) and then stays open until the page is reloaded.
 
    When a tooth is clicked it falls off the screen,
    revealing the empty gum underneath. When all 12 have fallen, they grow
@@ -178,7 +178,7 @@ export default function Mouth({ teeth = [] }) {
     <main className="mouth">
       <h1 className="mouth__title">Boccanegra</h1>
 
-      <div className="mouth__stage" onPointerEnter={openMouth}>
+      <div className="mouth__stage">
         {/* Layer 1: the mouth without the front teeth */}
         <img className="mouth__base" src="/images/mouth/mouth-base.webp" alt="" width="1024" height="1024" />
 
@@ -204,15 +204,19 @@ export default function Mouth({ teeth = [] }) {
 
         {/* Layer 3: the opening film. Hidden once the mouth is open.
             The <img> is the closed mouth, visible before any JavaScript runs */}
-        <button
-          type="button"
-          className={`mouth__opening ${isOpen ? "mouth__opening--done" : ""}`}
-          onClick={openMouth}
-          aria-label="Open the mouth"
-        >
+        <div className={`mouth__opening ${isOpen ? "mouth__opening--done" : ""}`}>
           <img src={getFrameSrc(0)} alt="" draggable="false" />
           <canvas ref={canvasRef} width={FRAME_SIZE} height={FRAME_SIZE} />
-        </button>
+
+          {/* Invisible button over the lips: the only area that opens the mouth */}
+          <button
+            type="button"
+            className="mouth__lips"
+            onPointerEnter={openMouth}
+            onClick={openMouth}
+            aria-label="Open the mouth"
+          />
+        </div>
       </div>
     </main>
   );
