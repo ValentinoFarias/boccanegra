@@ -113,6 +113,87 @@ a:focus-visible {
 
 
 /* =============================================================================
+   PLAYER  (Player.jsx, PlayerIcon.jsx)
+   Music player bar fixed at the top of the screen.
+   ============================================================================= */
+
+/* Controls | title and slider | time */
+.player {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.player__controls {
+  display: flex;
+}
+
+.player__button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: none;
+  color: var(--color-cream);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: color var(--transition-default);
+}
+
+.player__button--main {
+  font-size: var(--text-xl);
+}
+
+.player__button:hover {
+  color: var(--color-red);
+}
+
+.player__button:disabled {
+  color: var(--color-border);
+  cursor: default;
+}
+
+.player__button:focus-visible,
+.player__progress:focus-visible {
+  outline: 2px solid var(--color-red);
+}
+
+/* min-width: 0 lets a long title be cut with "..." instead of pushing the time */
+.player__song {
+  min-width: 0;
+}
+
+.player__title {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player__progress {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  accent-color: var(--color-red);
+  cursor: pointer;
+}
+
+.player__time {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+
+/* =============================================================================
    MOUTH  (Mouth.jsx)
    The whole home page: the black mouth centred on screen with clickable teeth.
    ============================================================================= */
@@ -337,6 +418,17 @@ a:focus-visible {
   aspect-ratio: 1 / 1;
 }
 
+/* Every cover in black and white, to match the mouth. It gets its colours
+   back while one of its songs is playing */
+.album__cover img {
+  filter: grayscale(1);
+  transition: filter 0.8s ease;
+}
+
+.album--playing .album__cover img {
+  filter: grayscale(0);
+}
+
 .album__title {
   margin-bottom: var(--space-md);
   font-size: var(--text-display);
@@ -350,14 +442,52 @@ a:focus-visible {
   list-style: none;
 }
 
-/* Number | title | downloads | duration */
+/* Play button (number and title) | downloads | duration */
 .album__track {
   display: grid;
-  grid-template-columns: 2.5rem 1fr auto 2.5rem;
+  grid-template-columns: 1fr auto 2.5rem;
   column-gap: var(--space-xs);
   align-items: baseline;
-  padding: 0.75rem 0;
   border-top: 1px solid var(--color-border);
+}
+
+/* Number or icon | title. The padding is here and not in the row, so the whole
+   height of the row can be clicked */
+.album__track-play {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition-default);
+}
+
+.album__track-play:hover,
+.album__track--current .album__track-play {
+  color: var(--color-red);
+}
+
+.album__track-play:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+}
+
+/* The icon takes the place of the number on hover and on the chosen song */
+.album__track-icon,
+.album__track-play:hover .album__track-number,
+.album__track--current .album__track-number {
+  display: none;
+}
+
+.album__track-play:hover .album__track-icon,
+.album__track--current .album__track-icon {
+  display: block;
+  font-size: var(--text-xs);
 }
 
 .album__track-title {
@@ -943,6 +1073,19 @@ a:focus-visible {
 
   .mouth__album-name--bottom {
     top: 80%;
+  }
+}
+
+/* Touch screens have no hover: always show the icon, so it's clear that the
+   songs can be played */
+@media (hover: none) {
+  .album__track-number {
+    display: none;
+  }
+
+  .album__track-icon {
+    display: block;
+    font-size: var(--text-xs);
   }
 }
 
