@@ -7,11 +7,11 @@
 import Image from "next/image";
 
 export default function Album({ album = null }) {
-  // No album unlocked yet: render nothing, so the page can't be scrolled
+  // Nothing to show without an album
   if (!album) return null;
 
   return (
-    <section id="album" className="album">
+    <section id={album.id} className="album">
       <div className="album__cover">
         {/* `fill` makes the image cover its square parent box */}
         <Image src={album.coverSrc} alt={`${album.title} cover art`} fill sizes="(min-width: 768px) 50vw, 100vw" />

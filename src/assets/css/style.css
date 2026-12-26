@@ -226,7 +226,7 @@ a:focus-visible {
 
 /* Album name shown while its tooth is hovered. On tall screens there is no
    room beside the mouth, so it sits over the tongue. On wide screens it moves
-   to the dark area on the right (see media queries).
+   to the dark areas at the sides (see media queries).
    pointer-events: none keeps the teeth behind it clickable. */
 .mouth__album-name {
   position: absolute;
@@ -892,14 +892,34 @@ a:focus-visible {
     --side-width: calc((100vw - var(--mouth-size)) / 2);
     --name-width: min(var(--side-width) - 2.5rem, 60dvh);
 
-    /* Close to the right edge (1.25rem gap) and a bit above the middle.
-       left / top place the centre of the text box, hence the "/ 2" */
-    left: calc(100% - var(--name-width) / 2 - 1.25rem);
-    top: 36%;
     width: var(--name-width);
     /* The text grows with the space, so "Drugs and" always fits in one line */
     font-size: calc(var(--name-width) / 4.5);
+  }
+
+  /* Side: 1.25rem away from the edge of the screen. left / top place the
+     centre of the text box, hence the "/ 2" */
+  .mouth__album-name--left {
+    left: calc(var(--name-width) / 2 + 1.25rem);
+    text-align: left;
+  }
+
+  .mouth__album-name--right {
+    left: calc(100% - var(--name-width) / 2 - 1.25rem);
     text-align: right;
+  }
+
+  /* Height */
+  .mouth__album-name--top {
+    top: 20%;
+  }
+
+  .mouth__album-name--middle {
+    top: 50%;
+  }
+
+  .mouth__album-name--bottom {
+    top: 80%;
   }
 }
 

@@ -14,7 +14,7 @@
    with a tap / Enter key) and then stays open until the page is reloaded.
 
    A tooth can hide an album (albumId in teeth.js): hovering it shows its name
-   at the right of the mouth, and knocking it out unlocks the album below the mouth.
+   beside the mouth, and knocking it out unlocks the album below the mouth.
 
    When a tooth is clicked it falls off the screen,
    revealing the empty gum underneath. When all 12 have fallen, they grow
@@ -39,15 +39,15 @@ function getFrameSrc(index) {
   return `/images/mouth/opening/frame-${String(index + 1).padStart(3, "0")}.webp`;
 }
 
-export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, onAlbumUnlock }) {
+export default function Mouth({ teeth = [], albums = [], latestAlbum = null, onAlbumUnlock }) {
   // List of tooth ids that have already fallen
   const [fallenIds, setFallenIds] = useState([]);
 
   // True only when the mouth is fully open and the teeth can be clicked
   const [isOpen, setIsOpen] = useState(false);
 
-  // Id of the album whose name is showing (null = none)
-  const [previewAlbumId, setPreviewAlbumId] = useState(null);
+  // Id of the tooth being hovered, to show its album name (null = none)
+  const [previewToothId, setPreviewToothId] = useState(null);
 
   // These change many times per second, so they are refs (no re-render needed)
   const canvasRef = useRef(null);
@@ -160,7 +160,7 @@ export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, o
     // If this tooth hides an album: hide the name and unlock the section below
     const album = albums.find((item) => item.id === tooth.albumId);
     if (album) {
-      setPreviewAlbumId(null);
+      setPreviewToothId(null);
       onAlbumUnlock(album);
     }
 
@@ -208,11 +208,11 @@ export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, o
               height: `${tooth.height}%`,
             }}
             onClick={(event) => handleToothClick(event, tooth)}
-            // Only teeth with an albumId show a name (keyboard focus counts too)
-            onPointerEnter={() => setPreviewAlbumId(tooth.albumId ?? null)}
-            onPointerLeave={() => setPreviewAlbumId(null)}
-            onFocus={() => setPreviewAlbumId(tooth.albumId ?? null)}
-            onBlur={() => setPreviewAlbumId(null)}
+            // Show the album name of this tooth (keyboard focus counts too)
+            onPointerEnter={() => setPreviewToothId(tooth.id)}
+            onPointerLeave={() => setPreviewToothId(null)}
+            onFocus={() => setPreviewToothId(tooth.id)}
+            onBlur={() => setPreviewToothId(null)}
             disabled={!isOpen || fallenIds.includes(tooth.id)}
             aria-label={`Drop ${tooth.title}`}
           >
@@ -237,23 +237,30 @@ export default function Mouth({ teeth = [], albums = [], unlockedAlbum = null, o
         </div>
       </div>
 
-      {/* Album names, in the dark area at the right of the mouth. Always in the
-          page (invisible) so they can fade in on hover. Hidden from screen
-          readers: the name is read in the album section below */}
-      {albums.map((album) => (
-        <p
-          key={album.id}
-          className={`mouth__album-name ${previewAlbumId === album.id ? "mouth__album-name--visible" : ""}`}
-          aria-hidden="true"
-        >
-          {album.title}
-        </p>
-      ))}
+      {/* Album names, in the dark areas beside the mouth. Each tooth has its own
+          spot (nameSide and nameHeight in teeth.js). Always in the page
+          (invisible) so they can fade in on hover. Hidden from screen readers:
+          the name is read in the album section below */}
+      {teeth.map((tooth) => {
+        const album = albums.find((item) => item.id === tooth.albumId);
+
+        // This tooth doesn't hide an album: no name to show
+        if (!album) return null;
+
+        const positionClasses = `mouth__album-name--${tooth.nameSide} mouth__album-name--${tooth.nameHeight}`;
+        const visibleClass = previewToothId === tooth.id ? "mouth__album-name--visible" : "";
+
+        return (
+          <p key={tooth.id} className={`mouth__album-name ${positionClasses} ${visibleClass}`} aria-hidden="true">
+            {album.title}
+          </p>
+        );
+      })}
 
       {/* Tells the user there is something below, once an album is unlocked */}
-      {unlockedAlbum && (
-        <a href="#album" className="mouth__scroll-hint">
-          {unlockedAlbum.title} ↓
+      {latestAlbum && (
+        <a href={`#${latestAlbum.id}`} className="mouth__scroll-hint">
+          {latestAlbum.title} ↓
         </a>
       )}
     </section>

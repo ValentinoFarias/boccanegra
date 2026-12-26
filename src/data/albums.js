@@ -1,11 +1,12 @@
 /* =============================================================================
    albums.js
-   The albums hidden behind the teeth. A tooth opens an album when it has the
+   The albums, EPs and singles hidden behind the teeth. A tooth opens an album when it has the
    same id in its albumId (see teeth.js).
 
    - coverSrc: the cover, inside /public/images/albums
    - tracks:   in the order they are shown on the page
-   - src:      the audio file. Not used yet, ready for a future player
+   - duration: (optional) length of the track
+   - src:      (optional) the audio file. Not used yet, ready for a future player
    ============================================================================= */
 
 export const albums = [
@@ -25,6 +26,51 @@ export const albums = [
       { title: "Los Días de Locura", duration: "1:44", src: "/audio/drugs-and-candy/los-dias-de-locura.mp3" },
       { title: "The Water's Field", duration: "4:19", src: "/audio/drugs-and-candy/the-waters-field.mp3" },
       { title: "El Río Se Robo la Pelota", duration: "2:05", src: "/audio/drugs-and-candy/el-rio-se-robo-la-pelota.mp3" },
+    ],
+  },
+  {
+    id: "she-got-the-fire",
+    title: "She got the fire",
+    coverSrc: "/images/albums/she-got-the-fire.webp",
+    tracks: [
+      { title: "Don't You Feel so Special", duration: "4:16" },
+      { title: "You Better Love Me Now", duration: "3:16" },
+      { title: "She Got the Fire", duration: "4:30" },
+      { title: "I Call You but You're Not Around", duration: "3:20" },
+      { title: "You Got Me In Your Pocket", duration: "2:53" },
+    ],
+  },
+  {
+    id: "you-better-love-me-now",
+    title: "You Better Love Me Now",
+    coverSrc: "/images/albums/you-better-love-me-now.webp",
+    tracks: [
+      { title: "You Better Love Me Now", duration: "3:16" },
+    ],
+  },
+  {
+    id: "dont-you-feel-so-special",
+    title: "Don't You Feel so Special",
+    coverSrc: "/images/albums/dont-you-feel-so-special.webp",
+    tracks: [
+      { title: "Don't You Feel so Special", duration: "4:16" },
+    ],
+  },
+  {
+    id: "you",
+    title: "You",
+    coverSrc: "/images/albums/you.webp",
+    tracks: [
+      { title: "You", duration: "4:05" },
+    ],
+  },
+  {
+    id: "colors",
+    title: "Colors",
+    // TODO: low quality cover (from a screenshot) and missing duration
+    coverSrc: "/images/albums/colors.webp",
+    tracks: [
+      { title: "Colors" },
     ],
   },
 ];
