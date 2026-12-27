@@ -15,6 +15,8 @@
 
    A tooth can hide an album (albumId in teeth.js): hovering it shows its name
    beside the mouth, and knocking it out unlocks the album below the mouth.
+   Touch screens have no hover, so there the name shows above the mouth when the
+   tooth is knocked out, and stays until the next one.
 
    When a tooth is clicked it falls off the screen,
    revealing the empty gum underneath. When all 12 have fallen, they grow
@@ -256,6 +258,15 @@ export default function Mouth({ teeth = [], albums = [], latestAlbum = null, onA
           </p>
         );
       })}
+
+      {/* Touch screens only (see CSS): there is no hover there, so the name of the
+          last unlocked album stays above the mouth. The key restarts its fade in
+          with every new album. Hidden from screen readers: the link below says it */}
+      {latestAlbum && (
+        <p key={latestAlbum.id} className="mouth__unlocked-title" aria-hidden="true">
+          {latestAlbum.title}
+        </p>
+      )}
 
       {/* Tells the user there is something below, once an album is unlocked */}
       {latestAlbum && (

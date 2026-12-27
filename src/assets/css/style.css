@@ -331,6 +331,16 @@ a:focus-visible {
   transform: translate(-50%, -50%);
 }
 
+/* Name of the last unlocked album, above the mouth. Only for touch screens
+   (see media queries), where the names can't be shown on hover */
+.mouth__unlocked-title {
+  display: none;
+}
+
+@keyframes mouth-title-in {
+  from { opacity: 0; }
+}
+
 /* Link at the bottom of the screen, shown when an album is unlocked */
 .mouth__scroll-hint {
   position: absolute;
@@ -1194,9 +1204,43 @@ a:focus-visible {
   }
 }
 
-/* Touch screens have no hover: always show the icon, so it's clear that the
-   songs can be played */
+/* Touch screens have no hover */
 @media (hover: none) {
+  /* The album name goes above the mouth instead of showing on hover */
+  .mouth__album-name {
+    display: none;
+  }
+
+  /* Fills the dark area between the top of the screen and the mouth */
+  .mouth__unlocked-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: calc((100% - var(--mouth-size)) / 2);
+    padding: 0 var(--space-sm);
+    pointer-events: none;
+    font-size: min(13vw, 7dvh);
+    font-weight: 900;
+    font-stretch: var(--stretch-condensed);
+    line-height: 0.9;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+    animation: mouth-title-in 0.6s ease-out;
+  }
+
+  /* While the player is open, leave its height free so it doesn't cover the
+     name. On a phone lying on its side there is no room to move it */
+  @media (orientation: portrait) {
+    .player ~ .mouth .mouth__unlocked-title {
+      padding-top: 3.5rem;
+    }
+  }
+
+  /* Always show the play icon, so it's clear that the songs can be played */
   .album__track-number {
     display: none;
   }
