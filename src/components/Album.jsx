@@ -25,6 +25,12 @@ export default function Album({ album = null, currentTrackIndex = null, isPlayin
       <div className="album__info">
         <h2 className="album__title">{album.title}</h2>
 
+        {/* Heading of the WAV and MP3 columns. Hidden from screen readers because
+            each link already says "Download" */}
+        <div className="album__tracks-header" aria-hidden="true">
+          <span className="album__tracks-heading">Download</span>
+        </div>
+
         <ol className="album__tracks">
           {album.tracks.map((track, index) => {
             const isCurrent = index === currentTrackIndex;
