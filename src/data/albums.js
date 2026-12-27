@@ -89,8 +89,7 @@ export const albums = [
   {
     id: "instrumentals",
     title: "Instrumentals",
-    // Same cover as Demos
-    coverSrc: "/images/albums/demos.webp",
+    coverSrc: "/images/albums/instrumentals.webp",
     tracks: [
       { group: "Orquestal", title: "Obertura", duration: "2:37", mp3: "/audio/instrumentals/obertura.mp3", wav: `${WAV_URL}/obertura.wav` },
       { group: "Orquestal", title: "Primer Acto", duration: "2:02", mp3: "/audio/instrumentals/primer-acto.mp3", wav: `${WAV_URL}/primer-acto.wav` },
@@ -108,7 +107,7 @@ export const albums = [
   {
     id: "demos",
     title: "Demos",
-    coverSrc: "/images/albums/demos.webp",
+    coverSrc: "/images/albums/demos-cover.webp",
     tracks: [
       // Only exists as an MP3: there is no WAV master of this one
       { title: "I Don't Feel Tired (I'd Walk With You)", duration: "4:05", mp3: "/audio/demos/i-dont-feel-tired.mp3" },
