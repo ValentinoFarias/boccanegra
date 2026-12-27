@@ -8,6 +8,7 @@
    - duration: (optional) length of the track
    - mp3 / wav: the download links (MP3 at 320 kbps, WAV is the original master).
                 Songs that are both on the EP and a single share the same file
+                wav is optional: without it, only the MP3 link is shown
    - video:    (optional) the music video on Vimeo. embedUrl is the src of the
                 iframe that Vimeo gives, posterSrc is the image shown before playing
    ============================================================================= */
@@ -90,8 +91,18 @@ export const albums = [
     coverSrc: "/images/albums/demos.webp",
     tracks: [
       { title: "Obertura", duration: "2:37", mp3: "/audio/demos/obertura.mp3", wav: `${WAV_URL}/obertura.wav` },
+      { title: "Primer Acto", duration: "2:02", mp3: "/audio/demos/primer-acto.mp3", wav: `${WAV_URL}/primer-acto.wav` },
       { title: "Entreacto", duration: "2:14", mp3: "/audio/demos/entreacto.mp3", wav: `${WAV_URL}/entreacto.wav` },
       { title: "Finale", duration: "2:09", mp3: "/audio/demos/finale.mp3", wav: `${WAV_URL}/finale.wav` },
+      { title: "Lullaby", duration: "1:49", mp3: "/audio/demos/lullaby.mp3", wav: `${WAV_URL}/lullaby.wav` },
+      { title: "El Río Se Robo la Pelota (Demo)", duration: "2:20", mp3: "/audio/demos/el-rio-se-robo-la-pelota-demo.mp3", wav: `${WAV_URL}/el-rio-se-robo-la-pelota-demo.wav` },
+      { title: "El Río Devolvió la Pelota", duration: "1:57", mp3: "/audio/demos/el-rio-devolvio-la-pelota.mp3", wav: `${WAV_URL}/el-rio-devolvio-la-pelota.wav` },
+      { title: "El Matrimonio de los Topos", duration: "2:07", mp3: "/audio/demos/el-matrimonio-de-los-topos.mp3", wav: `${WAV_URL}/el-matrimonio-de-los-topos.wav` },
+      { title: "El Retorno", duration: "1:26", mp3: "/audio/demos/el-retorno.mp3", wav: `${WAV_URL}/el-retorno.wav` },
+      { title: "Altura", duration: "2:35", mp3: "/audio/demos/altura.mp3", wav: `${WAV_URL}/altura.wav` },
+      { title: "Buclecanon", duration: "0:56", mp3: "/audio/demos/buclecanon.mp3", wav: `${WAV_URL}/buclecanon.wav` },
+      // Only exists as an MP3: there is no WAV master of this one
+      { title: "I Don't Feel Tired (I'd Walk With You)", duration: "4:05", mp3: "/audio/demos/i-dont-feel-tired.mp3" },
     ],
   },
   // --- Released as Valentino Farias ---

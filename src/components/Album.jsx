@@ -54,9 +54,12 @@ export default function Album({ album = null, currentTrackIndex = null, isPlayin
                 </button>
                 {/* aria-label adds the song name, so screen readers don't just say "WAV" */}
                 <span className="album__track-downloads">
-                  <a href={track.wav} download aria-label={`Download ${track.title} in WAV`}>
-                    WAV
-                  </a>
+                  {/* Some songs only exist as an MP3 */}
+                  {track.wav && (
+                    <a href={track.wav} download aria-label={`Download ${track.title} in WAV`}>
+                      WAV
+                    </a>
+                  )}
                   <a href={track.mp3} download aria-label={`Download ${track.title} in MP3 320`}>
                     MP3 320
                   </a>
