@@ -459,6 +459,24 @@ a:focus-visible {
   list-style: none;
 }
 
+/* Subheading above each group of tracks (e.g. "Piano") */
+.album__group {
+  padding: var(--space-md) 0 var(--space-xs);
+}
+
+/* The first one sits right below the "Download" heading */
+.album__group:first-child {
+  padding-top: 0;
+}
+
+.album__group-title {
+  font-size: var(--text-xl);
+  font-weight: 900;
+  font-stretch: var(--stretch-condensed);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 /* Play button (number and title) | downloads | duration */
 .album__track {
   display: grid;
