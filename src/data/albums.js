@@ -112,6 +112,7 @@ export const albums = [
     tracks: [
       // Only exists as an MP3: there is no WAV master of this one
       { title: "I Don't Feel Tired (I'd Walk With You)", duration: "4:05", mp3: "/audio/demos/i-dont-feel-tired.mp3" },
+      { title: "Pequeña de Anarcomar", duration: "3:16", mp3: "/audio/demos/pequena-de-anarcomar.mp3", wav: `${WAV_URL}/pequena-de-anarcomar.wav` },
     ],
   },
   // --- Released as Valentino Farias ---
