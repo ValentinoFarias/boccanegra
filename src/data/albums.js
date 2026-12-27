@@ -8,6 +8,8 @@
    - duration: (optional) length of the track
    - mp3 / wav: the download links (MP3 at 320 kbps, WAV is the original master).
                 Songs that are both on the EP and a single share the same file
+   - video:    (optional) the music video on Vimeo. embedUrl is the src of the
+                iframe that Vimeo gives, posterSrc is the image shown before playing
    ============================================================================= */
 
 // The WAV masters are too heavy for the website, so they live in the
@@ -57,6 +59,11 @@ export const albums = [
     id: "dont-you-feel-so-special",
     title: "Don't You Feel so Special",
     coverSrc: "/images/albums/dont-you-feel-so-special.webp",
+    video: {
+      title: "Don't You Feel so Special",
+      embedUrl: "https://player.vimeo.com/video/508034405?h=ae0737980a",
+      posterSrc: "https://i.vimeocdn.com/video/1051488630-f517635c24c09490f66f8c612c238d5930b4183adb9da7a3e3cb6e2a76bd4db7-d_1280",
+    },
     tracks: [
       { title: "Don't You Feel so Special", duration: "4:16", mp3: "/audio/she-got-the-fire/dont-you-feel-so-special.mp3", wav: `${WAV_URL}/dont-you-feel-so-special.wav` },
     ],

@@ -542,6 +542,89 @@ a:focus-visible {
 
 
 /* =============================================================================
+   VIDEO  (Video.jsx)
+   Music video below the cover and tracks: an image, the Vimeo player, then the logo.
+   ============================================================================= */
+
+.video {
+  grid-column: 1 / -1; /* as wide as the whole album */
+  /* Same shape as the video. If not, Vimeo adds black bars and the round
+     corners can't be seen */
+  aspect-ratio: 1280 / 933;
+  /* Never taller than the screen */
+  width: min(100%, 80dvh * 1280 / 933);
+  margin: 0 auto;
+}
+
+.video iframe,
+.video__poster,
+.video__end {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 1.25rem;
+  overflow: hidden; /* cuts the image to the round corners */
+}
+
+.video__poster {
+  position: relative; /* the icon is placed on top of the image */
+  background: var(--color-surface);
+  color: var(--color-cream);
+  cursor: pointer;
+}
+
+/* Black and white, like the covers */
+.video__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.video__icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-display);
+  transition: color var(--transition-default);
+}
+
+.video__poster:hover .video__icon {
+  color: var(--color-red);
+}
+
+/* The logo in the centre, once the video has finished */
+.video__end {
+  display: grid;
+  place-items: center;
+  background: #000;
+  cursor: pointer;
+}
+
+.video__end img {
+  width: 50%;
+  height: auto;
+  filter: invert(1); /* the file is black: this makes it white */
+  animation: video-logo-in 1.2s ease;
+}
+
+@keyframes video-logo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.video__poster:focus-visible,
+.video__end:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+}
+
+
+/* =============================================================================
    NAVBAR  (Navbar.jsx)
    Sticky top bar with the wordmark and the section links.
    ============================================================================= */

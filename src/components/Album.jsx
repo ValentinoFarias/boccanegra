@@ -7,8 +7,9 @@
 
 import Image from "next/image";
 import PlayerIcon from "@/components/PlayerIcon";
+import Video from "@/components/Video";
 
-export default function Album({ album = null, currentTrackIndex = null, isPlaying = false, onSongClick }) {
+export default function Album({ album = null, currentTrackIndex = null, isPlaying = false, onSongClick, onVideoOpen }) {
   // Nothing to show without an album
   if (!album) return null;
 
@@ -66,6 +67,9 @@ export default function Album({ album = null, currentTrackIndex = null, isPlayin
           })}
         </ol>
       </div>
+
+      {/* Only some albums have a music video */}
+      {album.video && <Video video={album.video} isMusicPlaying={isPlaying} onOpen={onVideoOpen} />}
     </section>
   );
 }

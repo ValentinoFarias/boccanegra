@@ -73,6 +73,8 @@ export default function HomePage({ teeth = [], albums = [] }) {
           currentTrackIndex={currentSong?.album.id === album.id ? currentSong.trackIndex : null}
           isPlaying={isPlaying}
           onSongClick={handleSongClick}
+          // The music stops when a video starts
+          onVideoOpen={() => setIsPlaying(false)}
         />
       ))}
     </main>
