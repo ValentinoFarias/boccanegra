@@ -44,6 +44,15 @@ gh release download masters --repo ValentinoFarias/boccanegra --dir masters
 5. Add the album to `src/data/albums.js` and set its `albumId` on a tooth in `src/data/teeth.js`.
 6. Check that every download works before pushing. Songs that are on an EP and also a single share one file.
 
+## Domain and hosting
+
+- **Domain**: `boccanegra.music`, bought at **DreamHost** (panel.dreamhost.com) on 27 December 2026.
+- **Renewal**: £32.99 a year (price seen in December 2026). It renews automatically on 26 November 2027 and expires on 27 December 2027.
+- **Hosting**: Netlify, project `boccanegramusic` (boccanegramusic.netlify.app). It is connected to this GitHub repository.
+- **DNS**: managed in Netlify, not in DreamHost. DreamHost only points to the Netlify nameservers (`dns1` to `dns4.p07.nsone.net`). New records, such as email, go in Netlify.
+- `www.boccanegra.music` redirects to `boccanegra.music`. Netlify creates and renews the HTTPS certificate.
+- `.music` domains are only for people in music, and the registry can ask to verify the owner's identity. Don't ignore those emails: the domain can be lost.
+
 ## Known gaps
 
 - **Colors**: the original cover is lost. `colors-screenshot.jpg` is a screenshot of it, and `colors-photo-without-text.jpg` is the original photo, useful to remake it.
