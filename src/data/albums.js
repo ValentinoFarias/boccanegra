@@ -84,6 +84,16 @@ export const albums = [
       { title: "Colors", duration: "4:10", mp3: "/audio/colors/colors.mp3", wav: `${WAV_URL}/colors.wav` },
     ],
   },
+  {
+    id: "demos",
+    title: "Demos",
+    coverSrc: "/images/albums/demos.webp",
+    tracks: [
+      { title: "Obertura", duration: "2:37", mp3: "/audio/demos/obertura.mp3", wav: `${WAV_URL}/obertura.wav` },
+      { title: "Entreacto", duration: "2:14", mp3: "/audio/demos/entreacto.mp3", wav: `${WAV_URL}/entreacto.wav` },
+      { title: "Finale", duration: "2:09", mp3: "/audio/demos/finale.mp3", wav: `${WAV_URL}/finale.wav` },
+    ],
+  },
   // --- Released as Valentino Farias ---
   {
     id: "rings-and-coats",
